@@ -35,7 +35,7 @@
   .machine {
     position: fixed; inset: 0; display: flex; flex-direction: column;
     /* 좌우·아래 여백 3cm 고정 (아이패드 에어: 실제 3cm ≈ 156px) */
-    padding: calc(env(safe-area-inset-top) + 40px) var(--edge) var(--edge) var(--edge);
+    padding: calc(env(safe-area-inset-top) + 24px) var(--edge) var(--edge) var(--edge);
   }
   .screen-frame {
     flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden;
@@ -59,6 +59,7 @@
     padding: 20px 64px; text-align: center;
   }
   .view.on { display: flex; animation: in .25s ease-out; }
+  .fit { display: flex; flex-direction: column; align-items: center; width: 100%; flex: none; transform-origin: center center; }
   @keyframes in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   h1 { font-size: clamp(26px, 3.2vw, 36px); font-weight: 700; margin: 0 0 10px; letter-spacing: -0.03em; }
   .sub { font-size: clamp(15px, 1.7vw, 19px); color: var(--muted); margin: 0 0 36px; line-height: 1.5; }
@@ -246,7 +247,10 @@
   .menu button { min-height: 120px; padding: 20px 26px; gap: 20px; border-width: 2px; }
   #foot-msg { display: none; }
   footer.bar { justify-content: center; }
-  .view { padding-top: 12px; padding-bottom: 12px; }
+  .view { padding: 14px 28px; }
+  header.bar { padding: 16px 32px; }
+  footer.bar { padding: 12px 24px; }
+  .menu .t { white-space: nowrap; }
   .menu .ico { width: 76px; height: 76px; border-radius: 20px; font-size: 44px; background: #fff1f2; }
   .menu .t { font-size: clamp(26px, 3vw, 34px); font-weight: 800; }
   .menu .d { font-size: 19px; color: #4b5563; margin-top: 6px; }
@@ -313,7 +317,8 @@
     font: inherit; font-size: 17px; font-weight: 700; cursor: pointer;
     background: rgba(255,255,255,.9); color: var(--ink); border: 0; border-radius: 14px; padding: 12px 22px;
   }
-  @media (max-width: 1000px) { .nb { min-width: 0; padding: 14px 16px; font-size: 18px; } }
+  @media (max-width: 1000px) { .nav { flex: 1; } .nb { flex: 1; min-width: 0; padding: 14px 8px; font-size: 18px; gap: 4px; } }
+  @media (max-width: 820px) { .nb svg { display: none; } }
   @media (max-width: 900px) { .menu button { min-height: 104px; } .amounts button { min-height: 76px; } .bank { white-space: nowrap; font-size: 19px; } .bank .tag { font-size: 13px; padding: 3px 9px; } .clock { font-size: 14px; white-space: nowrap; } }
   h1, .sub, .menu .d { word-break: keep-all; }
 </style>
@@ -447,6 +452,24 @@
 
   // ---- 화면 / 이동 ----
   function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  // 화면이 작아도 안 겹치게: 내용이 넘치면 그만큼 줄여서 딱 맞춤
+  document.querySelectorAll('.view').forEach(v => {
+    const f = document.createElement('div'); f.className = 'fit';
+    while (v.firstChild) f.appendChild(v.firstChild);
+    v.appendChild(f);
+  });
+  function fit() {
+    const v = document.querySelector('.view.on'); if (!v) return;
+    const f = v.querySelector('.fit'), cs = getComputedStyle(v);
+    f.style.transform = 'none';
+    const h = v.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const w = v.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const sc = Math.min(1, h / f.scrollHeight, w / f.scrollWidth);
+    if (sc < 1) f.style.transform = `scale(${sc})`;
+  }
+  addEventListener('resize', fit);
+  addEventListener('orientationchange', () => setTimeout(fit, 300));
+  if (document.fonts) document.fonts.ready.then(fit);
   function show(name, next, foot) {
     timers.forEach(clearTimeout); timers = [];
     document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + name));
@@ -456,6 +479,7 @@
     $('#b-home').disabled = name === 'home';
     $('#b-replay').disabled = name === 'home';
     $('#b-next').disabled = !next;
+    fit();
     focusCap(); resetIdle();
   }
   // 화면 하나 = 다시 그릴 수 있는 함수. go로 쌓고, 이전은 하나 빼고 다시 그림
@@ -541,7 +565,7 @@
       onPick: (t, isAll) => {
         if (!isAll) {
           errBeep();
-          const e = $('#amt-err'); e.hidden = false; $('#amount-sub').hidden = true;
+          const e = $('#amt-err'); e.hidden = false; $('#amount-sub').hidden = true; fit();
           e.classList.remove('shake'); void e.offsetWidth; e.classList.add('shake');
           return;
         }
