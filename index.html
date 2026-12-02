@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="LEE&#39;S BANK">
 <meta name="theme-color" content="#eef1f5">
-<title>LEE&#39;S BANK ATM</title>
+<title>LEE&#39;S BANK 추억 ATM</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root {
@@ -130,17 +130,6 @@
     100% { transform: translateY(120px); opacity: 0; }
   }
 
-  /* 숫자 입력 */
-  .field {
-    width: min(480px, 90%); min-height: 72px;
-    border-bottom: 2px solid var(--blue); padding: 8px 4px;
-    font-size: clamp(30px, 3.8vw, 42px); font-weight: 700; font-variant-numeric: tabular-nums;
-    display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 14px;
-  }
-  .field .ph { color: #d1d5db; font-weight: 600; }
-  .field .caret { width: 2px; height: .9em; background: var(--blue); animation: blink 1s steps(1) infinite; }
-  @keyframes blink { 50% { opacity: 0; } }
-
   /* 금액 */
   .amounts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; width: min(820px, 100%); }
   .amounts button { min-height: 80px; font-size: clamp(19px, 2.2vw, 24px); font-weight: 700; }
@@ -171,15 +160,6 @@
   .amt-err.shake { animation: shake .4s; }
   @keyframes glow { 50% { box-shadow: 0 7px 0 #1e3a8a, 0 14px 34px rgba(37, 99, 235, .65); } }
 
-  .actions { display: flex; gap: 12px; margin-top: 28px; }
-  .act {
-    font: inherit; font-size: 17px; font-weight: 600; cursor: pointer;
-    border: 0; border-radius: 14px; padding: 15px 0; width: 150px;
-    background: var(--soft); color: var(--ink);
-  }
-  .act.go { background: var(--blue); color: #fff; }
-  .act:active { filter: brightness(.95); }
-
   .receipt {
     width: min(460px, 90%); text-align: left;
     background: var(--soft); border-radius: 18px; padding: 8px 24px;
@@ -198,25 +178,6 @@
     animation: spin .8s linear infinite;
   }
   @keyframes spin { to { transform: rotate(360deg); } }
-
-  /* 현금 나옴 */
-  .slot-wrap { position: relative; width: 360px; max-width: 80%; height: 170px; margin-bottom: 20px; overflow: hidden; }
-  .slot { position: absolute; left: 0; right: 0; bottom: 0; height: 22px; border-radius: 11px; background: #d1d5db; }
-  .bill {
-    position: absolute; left: 50%; bottom: 11px; width: 260px; height: 124px; margin-left: -130px;
-    border-radius: 10px; background: #f6d77a; border: 1.5px solid #e2b84a;
-    display: flex; align-items: center; justify-content: space-between; padding: 0 22px;
-    font-size: 22px; font-weight: 800; color: #8a6514;
-    transform: translateY(140px);
-  }
-  .bill::after { content: ""; width: 54px; height: 54px; border-radius: 50%; background: rgba(255,255,255,.5); }
-  .view.on .bill { animation: out .9s cubic-bezier(.2,.8,.3,1) forwards; }
-  .view.on .bill:nth-child(2) { animation-delay: .2s; }
-  .view.on .bill:nth-child(3) { animation-delay: .4s; }
-  .bill:nth-child(1) { --y: 0px; }
-  .bill:nth-child(2) { --y: -8px; --r: -2deg; }
-  .bill:nth-child(3) { --y: -16px; --r: 2deg; }
-  @keyframes out { to { transform: translateY(var(--y)) rotate(var(--r, 0deg)); } }
 
   .badge {
     width: 76px; height: 76px; border-radius: 50%; margin-bottom: 22px;
@@ -272,6 +233,40 @@
     .menu button { min-height: 84px; padding: 16px 22px; }
     .sub { margin-bottom: 18px; }
   }
+
+  /* ---- 크고 쉽게 (할아버지용) ---- */
+  .bank { font-size: 22px; }
+  .bank .logo { width: 38px; height: 38px; font-size: 19px; }
+  .bank .tag { margin-left: 6px; padding: 4px 12px; border-radius: 999px; background: #fff1f2; color: #e11d48; font-size: 16px; font-weight: 800; }
+  .clock { font-size: 18px; }
+  h1 { font-size: clamp(30px, 3.9vw, 46px); font-weight: 800; }
+  .sub { font-size: clamp(18px, 2vw, 23px); color: #4b5563; margin-bottom: 28px; }
+  .hint { font-size: 18px; color: #6b7280; }
+  .menu { gap: 18px; }
+  .menu button { min-height: 120px; padding: 20px 26px; gap: 20px; border-width: 2px; }
+  #foot-msg { display: none; }
+  footer.bar { justify-content: center; }
+  .view { padding-top: 12px; padding-bottom: 12px; }
+  .menu .ico { width: 76px; height: 76px; border-radius: 20px; font-size: 44px; background: #fff1f2; }
+  .menu .t { font-size: clamp(26px, 3vw, 34px); font-weight: 800; }
+  .menu .d { font-size: 19px; color: #4b5563; margin-top: 6px; }
+  .key { font-size: 14px; color: #c0c4cc; }
+  .pin-box { gap: 26px; }
+  .pin-box span { width: 32px; height: 32px; border-width: 3px; }
+  .amounts { gap: 14px; }
+  .amounts button { min-height: 84px; font-size: clamp(21px, 2.4vw, 27px); font-weight: 800; border-width: 2px; }
+  .amounts button.all { font-size: clamp(25px, 2.9vw, 32px); }
+  .amt-err { font-size: clamp(19px, 2.2vw, 24px); }
+  .receipt { width: min(560px, 92%); padding: 10px 30px; }
+  .receipt .row { font-size: 20px; padding: 16px 0; }
+  .receipt .big { font-size: 30px; }
+  .badge { width: 90px; height: 90px; }
+  .badge svg { width: 44px; height: 44px; }
+  .spinner { width: 66px; height: 66px; border-width: 6px; }
+  footer.bar { font-size: 16px; }
+  .nb { font-size: 20px; font-weight: 700; padding: 14px 24px; min-width: 124px; border-radius: 16px; border-width: 2px; }
+  .nb svg { width: 22px; height: 22px; }
+  .p-sub { margin-top: 22px; font-size: clamp(26px, 3.6vw, 44px); font-weight: 900; color: #fff; text-shadow: 0 4px 0 #1b1464, 0 8px 20px rgba(0,0,0,.3); }
   /* ---- 미션 성공 / 생일 축하 ---- */
   #party {
     position: fixed; inset: 0; z-index: 100; overflow: hidden;
@@ -318,65 +313,59 @@
     font: inherit; font-size: 17px; font-weight: 700; cursor: pointer;
     background: rgba(255,255,255,.9); color: var(--ink); border: 0; border-radius: 14px; padding: 12px 22px;
   }
+  @media (max-width: 1000px) { .nb { min-width: 0; padding: 14px 16px; font-size: 18px; } }
+  @media (max-width: 900px) { .menu button { min-height: 104px; } .amounts button { min-height: 76px; } .bank { white-space: nowrap; font-size: 19px; } .bank .tag { font-size: 13px; padding: 3px 9px; } .clock { font-size: 14px; white-space: nowrap; } }
+  h1, .sub, .menu .d { word-break: keep-all; }
 </style>
 </head>
 <body>
 <div class="machine">
   <div class="screen-frame">
     <header class="bar">
-      <div class="bank"><div class="logo">L</div>LEE&#39;S BANK</div>
+      <div class="bank"><div class="logo">L</div>LEE&#39;S BANK<span class="tag">추억 ATM</span></div>
       <div class="clock" id="clock"></div>
     </header>
 
     <main>
       <!-- 처음 화면 -->
       <section class="view on" id="v-home">
-        <h1>원하시는 거래를 선택하세요</h1>
-        <p class="sub">화면을 누르거나 키보드 숫자를 누르세요</p>
+        <h1>할아버지, 무엇을 꺼내 드릴까요?</h1>
+        <p class="sub">원하시는 버튼을 꾹 눌러 주세요</p>
         <div class="menu">
-          <button data-go="withdraw"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9.5v5M18 9.5v5"/></svg></span><span><div class="t">현금 인출</div><div class="d">돈을 찾아요</div></span><span class="key">1</span></button>
-          <button data-go="transfer"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg></span><span><div class="t">송금 · 이체</div><div class="d">다른 계좌로 보내요</div></span><span class="key">2</span></button>
-          <button data-go="balance"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><span><div class="t">잔액 조회</div><div class="d">남은 돈을 확인해요</div></span><span class="key">3</span></button>
-          <button data-go="deposit"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11M7.5 9.5 12 14l4.5-4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span><span><div class="t">입금</div><div class="d">돈을 넣어요</div></span><span class="key">4</span></button>
+          <button data-go="withdraw"><span class="ico">💝</span><span><div class="t">추억 인출</div><div class="d">행복했던 추억을 꺼내요</div></span><span class="key">1</span></button>
+          <button data-go="transfer"><span class="ico">💌</span><span><div class="t">사랑 보내기</div><div class="d">가족에게 사랑을 보내요</div></span><span class="key">2</span></button>
+          <button data-go="balance"><span class="ico">📒</span><span><div class="t">추억 잔액</div><div class="d">쌓인 추억을 확인해요</div></span><span class="key">3</span></button>
+          <button data-go="deposit"><span class="ico">📥</span><span><div class="t">추억 입금</div><div class="d">새 추억을 넣어요</div></span><span class="key">4</span></button>
         </div>
       </section>
 
       <!-- 비밀번호 -->
       <section class="view" id="v-pin">
-        <h1>비밀번호를 입력하세요</h1>
-        <p class="sub" id="pin-sub">비밀번호 6자리를 입력하세요</p>
+        <h1>비밀번호를 눌러 주세요</h1>
+        <p class="sub" id="pin-sub"></p>
         <div class="pin-box" id="pin-box"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="hint"><kbd>⌫</kbd> 지우기 · <kbd>Enter</kbd> 다음</div>
+        <div class="hint">다 누르셨으면 <b>다음</b>을 눌러 주세요</div>
       </section>
 
       <!-- 카드 투입 -->
       <section class="view" id="v-card">
         <div class="card-anim"><div class="card-slot"></div><div class="card"><i></i></div></div>
         <h1>카드를 투입하세요</h1>
-        <p class="sub" id="card-sub"></p>
-        <div class="hint">카드를 넣고 잠시만 기다려 주세요</div>
+        <p class="sub">추억을 꺼내는 중이에요. 잠시만 기다려 주세요</p>
       </section>
 
-      <!-- 금액 선택 -->
+      <!-- 고르기 (추억 / 받는 사람 / 사랑) -->
       <section class="view" id="v-amount">
         <h1 id="amount-title"></h1>
         <p class="sub" id="amount-sub"></p>
-        <div class="amt-err" id="amt-err" hidden>⚠️ 금액이 맞지 않아 출금할 수 없습니다</div>
+        <div class="amt-err" id="amt-err" hidden>⚠️ 추억이 부족해 인출할 수 없습니다! 전부 꺼내 주세요</div>
         <div class="amounts" id="amounts"></div>
-      </section>
-
-      <!-- 숫자 입력 (계좌번호) -->
-      <section class="view" id="v-input">
-        <h1 id="input-title"></h1>
-        <p class="sub" id="input-sub"></p>
-        <div class="field" id="input-field"></div>
-        <div class="hint"><kbd>⌫</kbd> 지우기 · <kbd>Enter</kbd> 다음</div>
       </section>
 
       <!-- 확인 -->
       <section class="view" id="v-confirm">
-        <h1>거래 내용을 확인하세요</h1>
-        <p class="sub">맞으면 <b>다음</b>을 누르세요</p>
+        <h1>내용이 맞는지 봐 주세요</h1>
+        <p class="sub">맞으면 <b>다음</b>을 눌러 주세요</p>
         <div class="receipt" id="confirm-rows"></div>
       </section>
 
@@ -385,16 +374,6 @@
         <div class="spinner"></div>
         <h1 id="wait-title">처리 중입니다</h1>
         <p class="sub">잠시만 기다려 주세요</p>
-      </section>
-
-      <!-- 현금 나옴 -->
-      <section class="view" id="v-cash">
-        <div class="slot-wrap">
-          <div class="bill">50,000</div><div class="bill">50,000</div><div class="bill">50,000</div>
-          <div class="slot"></div>
-        </div>
-        <h1>현금을 받으세요</h1>
-        <p class="sub" id="cash-sub"></p>
       </section>
 
       <!-- 결과 -->
@@ -425,7 +404,8 @@
   <div class="party-in">
     <div class="p-cake">🎂</div>
     <div class="p-mission">미션 성공!!</div>
-    <div class="p-hbd">생일 축하합니다!</div>
+    <div class="p-hbd">할아버지 생신 축하드려요!</div>
+    <div class="p-sub">추억 인출 완료 · 사랑해요 ❤️</div>
     <div class="p-emoji">🎉 🥳 🎁 🎈 🎊</div>
   </div>
   <div class="p-btns"><button class="p-home" id="p-replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>다시하기</button><button class="p-home" id="p-home">홈으로</button></div>
@@ -435,20 +415,20 @@
 
 <script>
 (() => {
-  const IDLE_MS = 60000;
+  const IDLE_MS = 90000;
   const PIN_LEN = 6;
-  const SAMPLE_ACCOUNT = '1102345678901';
-  const PRESETS = [10000, 30000, 50000, 100000, 300000, 500000];
-  const LABEL = { withdraw: '현금 인출', transfer: '송금 · 이체', balance: '잔액 조회', deposit: '입금' };
+  const LABEL = { withdraw: '추억 인출', transfer: '사랑 보내기', balance: '추억 잔액', deposit: '추억 입금' };
+  // 고를 수 있는 추억 / 받는 사람 / 사랑의 양
+  const MEMORIES = ['🍚 함께한 밥상', '✈️ 가족 여행', '👶 손주 첫걸음', '📷 옛날 사진', '🎂 생일 잔치', '💐 결혼식 날'];
+  const PEOPLE = ['👵 할머니', '👨 아들', '👩 딸', '💑 며느리 · 사위', '🧒 손주들', '👨‍👩‍👧‍👦 온 가족'];
+  const LOVE = ['💗 한 스푼', '💕 한 바가지', '💞 한 트럭', '💖 하늘만큼', '💝 땅만큼', '💘 우주만큼'];
 
-  const state = { mode: null, balance: 1000000, amount: 0, account: '', pin: '', input: '' };
+  const state = { mode: null, item: '', to: '', pin: '' };
   let stack = [];          // 지나온 화면들 (이전 버튼용)
   let nextFn = null;       // 지금 화면에서 "다음"을 눌렀을 때 할 일
-  let inputCfg = null, pick = 0, view = 'home', timers = [], idle;
+  let pick = 0, view = 'home', timers = [], idle;
 
   const $ = (s) => document.querySelector(s);
-  const won = (n) => n.toLocaleString('ko-KR') + '원';
-  const fmtAcct = (v) => v.replace(/^(\d{3})(\d{3})(\d+)$/, '$1-$2-$3');
 
   // ---- 소리 ----
   let ac;
@@ -487,7 +467,7 @@
   }
   function home() {
     stopParty();
-    Object.assign(state, { mode: null, amount: 0, account: '', pin: '', input: '' });
+    Object.assign(state, { mode: null, item: '', to: '', pin: '' });
     stack = []; go(homeStep);
   }
   function next() { if (nextFn) nextFn(); }
@@ -503,19 +483,19 @@
   function wait(title, then) {
     $('#wait-title').textContent = title;
     show('wait', then);
-    later(then, 1600);
+    later(then, 1800);
   }
 
   // ---- 처음 화면 ----
-  function homeStep() { show('home', () => choose('withdraw'), '원하시는 거래를 선택하세요'); }
-  function choose(mode) { beep(); state.mode = mode; go(pinStep); }
+  function homeStep() { show('home', () => choose('withdraw'), "LEE'S BANK 추억 ATM · 할아버지 생신 기념"); }
+  function choose(mode) { state.mode = mode; go(pinStep); }
 
   // ---- 비밀번호: 아무거나 넣어도(안 넣어도) 다음으로 ----
   function pinStep() {
     state.pin = '';
-    $('#pin-sub').innerHTML = `<b>${LABEL[state.mode]}</b> · 비밀번호 6자리를 입력하세요`;
+    $('#pin-sub').innerHTML = `<b>${LABEL[state.mode]}</b> · 아무 숫자나 6개 누르셔도 돼요`;
     drawPin();
-    show('pin', () => { okBeep(); afterPin(); }, '비밀번호는 다른 사람이 보지 않게 입력하세요');
+    show('pin', () => { okBeep(); afterPin(); }, '비밀번호는 할아버지만 아시는 걸로!');
   }
   function drawPin() {
     [...$('#pin-box').children].forEach((s, i) => {
@@ -525,52 +505,21 @@
   }
   function afterPin() {
     const m = state.mode;
-    if (m === 'transfer') go(accountStep);
-    else if (m === 'withdraw' || m === 'deposit') go(amountStep);   // 인출: 금액 먼저, 그다음 카드
-    else if (m === 'balance') wait('조회 중입니다', () => result(balanceStep));
+    if (m === 'withdraw') go(memoryStep);
+    else if (m === 'transfer') go(personStep);
+    else if (m === 'deposit') go(depositStep);
+    else if (m === 'balance') wait('추억을 세고 있습니다', () => result(balanceStep));
   }
 
-  // ---- 카드 투입 ----
-  // 카드 투입은 현금 인출에서만, 거래 확인 다음 맨 마지막
-  function cardStep() {
-    $('#card-sub').innerHTML = `인출 금액 <b>${won(state.amount)}</b>`;
-    show('card', null, '카드를 IC칩이 위로 오게 넣어 주세요');   // 다음 눌러도 안 넘어감
-    later(celebrate, 10000);   // 꼭 10초 기다린 뒤 미션 성공!
-  }
-
-  // ---- 숫자 입력 (계좌번호) ----
-  function inputStep(cfg) {
-    inputCfg = cfg; state.input = '';
-    $('#input-title').textContent = cfg.title;
-    $('#input-sub').textContent = cfg.sub;
-    drawInput();
-    show('input', () => { beep(); cfg.ok(state.input); });
-  }
-  function drawInput() {
-    const v = state.input;
-    $('#input-field').innerHTML = (v ? `<span>${inputCfg.fmt(v)}</span>` : `<span class="ph">${inputCfg.ph}</span>`) + '<span class="caret"></span>';
-  }
-  function accountStep() {
-    inputStep({
-      title: '받는 분 계좌번호를 입력하세요', sub: '숫자만 입력하세요', ph: '계좌번호', max: 14,
-      fmt: (v) => v,
-      ok: (v) => { state.account = v || SAMPLE_ACCOUNT; go(amountStep); },
-    });
-  }
-
-  // ---- 금액 선택 ----
-  const AMOUNT_TITLE = { withdraw: '인출할 금액을 선택하세요', transfer: '보낼 금액을 선택하세요', deposit: '입금할 금액을 선택하세요' };
-  function amountStep() {
-    const m = state.mode, hasAll = m !== 'deposit';
-    const all = m === 'withdraw' ? Math.floor(state.balance / 10000) * 10000 : state.balance;
-    $('#amount-title').textContent = AMOUNT_TITLE[m];
-    $('#amount-sub').textContent = `잔액 ${won(state.balance)}`;
-    const box = $('#amounts'); box.innerHTML = '';
-    const opts = PRESETS.map(a => [(a / 10000) + '만원', () => chooseAmount(a)]);
-    const allIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>';
-    if (hasAll) opts.push([`${allIcon}${m === 'withdraw' ? '전액 뽑기' : '전액 보내기'}`, () => chooseAmount(all, true), 'all']);
-    pick = hasAll && m === 'withdraw' ? opts.length - 1 : 0;   // 인출은 전액이 기본
+  // ---- 고르기 화면 (공통) ----
+  function picker({ title, sub, options, all, defaultAll, onPick }) {
+    $('#amount-title').textContent = title;
+    $('#amount-sub').textContent = sub;
     $('#amt-err').hidden = true; $('#amount-sub').hidden = false;
+    const box = $('#amounts'); box.innerHTML = '';
+    const opts = options.map(t => [t, () => onPick(t, false)]);
+    if (all) opts.push([all, () => onPick(all, true), 'all']);
+    pick = all && defaultAll ? opts.length - 1 : 0;
     opts.forEach(([text, fn, cls], i) => {
       const b = document.createElement('button');
       b.innerHTML = `<span class="key">${i + 1}</span>${text}`;
@@ -579,27 +528,47 @@
       b.onclick = () => tap(b, fn);
       box.appendChild(b);
     });
-    markPick();
-    // 아무것도 안 고르고 다음 → 표시된 금액(처음엔 1만원)
+    [...box.children].forEach((b, i) => b.classList.toggle('picked', i === pick));
+    // 아무것도 안 고르고 다음 → 표시된 것
     show('amount', () => box.children[pick].click());
   }
-  function markPick() { [...$('#amounts').children].forEach((b, i) => b.classList.toggle('picked', i === pick)); }
-  function chooseAmount(a, isAll) {
-    // 인출은 전액만 가능
-    if (state.mode === 'withdraw' && !isAll) {
-      errBeep();
-      const e = $('#amt-err'); e.hidden = false; $('#amount-sub').hidden = true;
-      e.classList.remove('shake'); void e.offsetWidth; e.classList.add('shake');
-      return;
-    }
-    if (state.mode !== 'deposit' && a > state.balance) {
-      errBeep();
-      $('#amount-sub').innerHTML = `<span style="color:var(--red);font-weight:600">잔액이 부족합니다 (잔액 ${won(state.balance)})</span>`;
-      if (view !== 'amount') prev();
-      return;
-    }
-    state.amount = a;
-    go(confirmStep);
+
+  // 추억 인출: "추억 전부 꺼내기"만 됨
+  function memoryStep() {
+    picker({
+      title: '꺼내고 싶은 추억을 고르세요', sub: '추억 잔액 · 셀 수 없이 많아요',
+      options: MEMORIES, all: '🎁 추억 전부 꺼내기', defaultAll: true,
+      onPick: (t, isAll) => {
+        if (!isAll) {
+          errBeep();
+          const e = $('#amt-err'); e.hidden = false; $('#amount-sub').hidden = true;
+          e.classList.remove('shake'); void e.offsetWidth; e.classList.add('shake');
+          return;
+        }
+        state.item = '추억 전부'; go(confirmStep);
+      },
+    });
+  }
+  // 사랑 보내기: 받는 사람 → 사랑의 양
+  function personStep() {
+    picker({
+      title: '누구에게 사랑을 보낼까요?', sub: '한 분을 골라 주세요',
+      options: PEOPLE, onPick: (t) => { state.to = t; go(loveStep); },
+    });
+  }
+  function loveStep() {
+    picker({
+      title: '사랑을 얼마나 보낼까요?', sub: `받는 분 · ${state.to}`,
+      options: LOVE, all: '💌 사랑 전부 보내기',
+      onPick: (t) => { state.item = t.replace(/^\S+\s/, ''); go(confirmStep); },
+    });
+  }
+  // 추억 입금: 끝까지 가도 "입금은 불가능합니다!!!"
+  function depositStep() {
+    picker({
+      title: '넣고 싶은 추억을 고르세요', sub: '오늘의 추억도 넣을 수 있어요',
+      options: MEMORIES, onPick: (t) => { state.item = t.replace(/^\S+\s/, ''); go(confirmStep); },
+    });
   }
 
   // ---- 확인 ----
@@ -607,34 +576,32 @@
     return rows.map(([k, v, big]) => `<div class="row"><span>${k}</span><b class="${big ? 'big' : ''}">${v}</b></div>`).join('');
   }
   function confirmStep() {
-    const m = state.mode, rows = [['거래', LABEL[m]], ['금액', won(state.amount), true]];
-    if (m === 'transfer') rows.splice(1, 0, ['받는 계좌', fmtAcct(state.account)]);
-    if (m !== 'deposit') rows.push(['수수료', '0원']);
+    const m = state.mode;
+    const rows = {
+      withdraw: [['거래', '추억 인출'], ['꺼낼 추억', '전부 💝', true], ['수수료', '웃음 한 번 😊']],
+      transfer: [['거래', '사랑 보내기'], ['받는 분', state.to], ['보낼 사랑', state.item, true], ['수수료', '뽀뽀 한 번 😘']],
+      deposit: [['거래', '추억 입금'], ['넣을 추억', state.item, true]],
+    }[m];
     $('#confirm-rows').innerHTML = rowsHtml(rows);
-    show('confirm', () => { beep(); state.mode === 'withdraw' ? go(cardStep) : commit(); });
+    show('confirm', () => { beep(); m === 'withdraw' ? go(cardStep) : commit(); });
+  }
+
+  // ---- 카드 투입: 추억 인출 맨 마지막, 꼭 10초 기다린 뒤 미션 성공! ----
+  function cardStep() {
+    show('card', null, '카드를 IC칩이 위로 오게 넣어 주세요');   // 다음 눌러도 안 넘어감
+    later(celebrate, 10000);
   }
 
   // ---- 처리 / 결과 ----
   function commit() {
-    const { mode: m, amount: a } = state;
-    if (m === 'withdraw') wait('현금을 세고 있습니다', () => { state.balance -= a; result(cashStep); });
-    else if (m === 'transfer') wait('송금 중입니다', () => {
-      state.balance -= a;
-      result(doneStep('송금이 완료되었습니다', [['받는 계좌', fmtAcct(state.account)], ['보낸 금액', won(a), true], ['남은 잔액', won(state.balance)]]));
-    });
-    // 입금은 끝까지 가도 실제로는 안 되고 안내만 뜸 (잔액 그대로)
-    else if (m === 'deposit') wait('현금을 확인하고 있습니다', () => {
-      result(doneStep('입금은 불가능합니다!!!', [['입금 요청액', won(a)], ['잔액', won(state.balance), true]], true));
-    });
-  }
-  function cashStep() {
-    $('#cash-sub').textContent = `${won(state.amount)} · 남은 잔액 ${won(state.balance)}`;
-    show('cash', home, '현금과 카드를 꼭 챙기세요');
-    for (let i = 0; i < 6; i++) later(() => beep(140 + (i % 2) * 40, .09, 'square', .05), 300 + i * 110);
-    later(okBeep, 1300);
+    const m = state.mode;
+    if (m === 'transfer') wait('사랑을 보내고 있습니다', () =>
+      result(doneStep('사랑이 전달되었습니다 💌', [['받는 분', state.to], ['보낸 사랑', state.item, true], ['남은 사랑', '여전히 가득 ❤️']])));
+    else if (m === 'deposit') wait('추억을 확인하고 있습니다', () =>
+      result(doneStep('입금은 불가능합니다!!!', [['넣으려던 추억', state.item], ['이유', '추억 통장이 이미 가득 찼어요', true]], true)));
   }
   function balanceStep() {
-    doneStep('잔액 조회', [['계좌', "LEE'S BANK 123-456-789012"], ['현재 잔액', won(state.balance), true]])();
+    doneStep('추억 잔액', [['통장', "LEE'S BANK 추억 통장"], ['추억 잔액', '셀 수 없음 ∞', true], ['사랑 잔액', '가득 ❤️']])();
   }
   function doneStep(title, rows, fail) {
     return () => {
@@ -644,7 +611,7 @@
       $('#done-no').hidden = !fail;
       $('#done-rows').innerHTML = rowsHtml(rows);
       fail ? errBeep() : okBeep();
-      show('done', home, fail ? '입금 서비스를 이용할 수 없습니다' : '이용해 주셔서 감사합니다');
+      show('done', home, fail ? '추억은 꺼내기만 하세요!' : '이용해 주셔서 감사합니다');
     };
   }
 
@@ -777,10 +744,6 @@
     } else if (view === 'amount') {
       const b = digit && $(`#amounts button[data-k="${digit}"]`);
       if (b) press(b);
-    } else if (view === 'input') {
-      if (digit && state.input.length < inputCfg.max) {
-        state.input += digit; beep(); drawInput();
-      } else if (back && state.input) { state.input = state.input.slice(0, -1); beep(660); drawInput(); }
     }
   }
   function press(b) { b.click(); }
@@ -808,7 +771,7 @@
   document.addEventListener('pointerdown', () => setTimeout(focusCap, 0));
 
   // ---- 버튼 ----
-  document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => tap(b, () => { state.mode = b.dataset.go; go(pinStep); })));
+  document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => tap(b, () => choose(b.dataset.go))));
   $('#b-next').addEventListener('click', () => { beep(); next(); });
   $('#b-prev').addEventListener('click', () => { beep(660); prev(); });
   $('#b-home').addEventListener('click', () => { beep(440); home(); });
