@@ -134,7 +134,8 @@
   /* 금액 */
   .amounts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; width: min(820px, 100%); }
   .amounts button { min-height: 80px; font-size: clamp(19px, 2.2vw, 24px); font-weight: 700; }
-  .amounts .key { top: 10px; left: 14px; right: auto; }
+  .amounts .key { top: 6px; left: 10px; right: auto; font-size: 12px; }
+  .amounts button { padding: 6px 20px 0; }
   .amounts button.all {
     grid-column: 1 / -1; min-height: 88px; gap: 14px; margin-top: 6px;
     display: flex; align-items: center; justify-content: center;
@@ -426,6 +427,7 @@
   // 고를 수 있는 추억 / 받는 사람 / 사랑의 양
   const MEMORIES = ['🍚 함께한 밥상', '✈️ 가족 여행', '👶 손주 첫걸음', '📷 옛날 사진', '🎂 생일 잔치', '💐 결혼식 날'];
   const PEOPLE = ['👵 할머니', '👨 아들', '👩 딸', '💑 며느리 · 사위', '🧒 손주들', '👨‍👩‍👧‍👦 온 가족'];
+  const TODAY = ['🎉 오늘의 생신 잔치', '🍰 오늘의 케이크', '📸 오늘의 가족사진', '🤗 오늘의 포옹', '😂 오늘의 웃음', '💬 오늘의 덕담'];
   const LOVE = ['💗 한 스푼', '💕 한 바가지', '💞 한 트럭', '💖 하늘만큼', '💝 땅만큼', '💘 우주만큼'];
 
   const state = { mode: null, item: '', to: '', pin: '' };
@@ -587,11 +589,11 @@
       onPick: (t) => { state.item = t.replace(/^\S+\s/, ''); go(confirmStep); },
     });
   }
-  // 추억 입금: 끝까지 가도 "입금은 불가능합니다!!!"
+  // 추억 입금: 오늘의 추억을 넣으면 "오늘의 추억이 전송되었습니다"
   function depositStep() {
     picker({
-      title: '넣고 싶은 추억을 고르세요', sub: '오늘의 추억도 넣을 수 있어요',
-      options: MEMORIES, onPick: (t) => { state.item = t.replace(/^\S+\s/, ''); go(confirmStep); },
+      title: '넣고 싶은 오늘의 추억을 고르세요', sub: '오늘 만든 추억을 통장에 넣어 드려요',
+      options: TODAY, onPick: (t) => { state.item = t.replace(/^\S+\s/, ''); go(confirmStep); },
     });
   }
 
@@ -621,8 +623,8 @@
     const m = state.mode;
     if (m === 'transfer') wait('사랑을 보내고 있습니다', () =>
       result(doneStep('사랑이 전달되었습니다 💌', [['받는 분', state.to], ['보낸 사랑', state.item, true], ['남은 사랑', '여전히 가득 ❤️']])));
-    else if (m === 'deposit') wait('추억을 확인하고 있습니다', () =>
-      result(doneStep('입금은 불가능합니다!!!', [['넣으려던 추억', state.item], ['이유', '추억 통장이 이미 가득 찼어요', true]], true)));
+    else if (m === 'deposit') wait('추억을 보내고 있습니다', () =>
+      result(doneStep('오늘의 추억이 전송되었습니다 💝', [['넣은 추억', state.item, true], ['보낸 곳', "LEE'S BANK 추억 통장"], ['추억 잔액', '하나 더 늘었어요 ∞ + 1']])));
   }
   function balanceStep() {
     doneStep('추억 잔액', [['통장', "LEE'S BANK 추억 통장"], ['추억 잔액', '셀 수 없음 ∞', true], ['사랑 잔액', '가득 ❤️']])();
