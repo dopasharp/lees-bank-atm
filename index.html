@@ -346,7 +346,7 @@
 
       <!-- 비밀번호 -->
       <section class="view" id="v-pin">
-        <h1>비밀번호를 눌러 주세요</h1>
+        <h1>비밀번호를 눌러 주십시오</h1>
         <p class="sub" id="pin-sub"></p>
         <div class="pin-box" id="pin-box"><span></span><span></span><span></span><span></span><span></span><span></span></div>
         <div class="hint">다 누르셨으면 <b>다음</b>을 눌러 주세요</div>
@@ -517,9 +517,9 @@
   // ---- 비밀번호: 아무거나 넣어도(안 넣어도) 다음으로 ----
   function pinStep() {
     state.pin = '';
-    $('#pin-sub').innerHTML = `<b>${LABEL[state.mode]}</b> · 아무 숫자나 6개 누르셔도 돼요`;
+    $('#pin-sub').innerHTML = `<b>${LABEL[state.mode]}</b> · 비밀번호 6자리`;
     drawPin();
-    show('pin', () => { okBeep(); afterPin(); }, '비밀번호는 할아버지만 아시는 걸로!');
+    show('pin', () => { okBeep(); afterPin(); }, '비밀번호는 다른 사람이 보지 않게 눌러 주십시오');
   }
   function drawPin() {
     [...$('#pin-box').children].forEach((s, i) => {
